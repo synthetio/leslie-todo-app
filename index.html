@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leslie's Daily To-Do</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Leslie's Daily To-Do</h1>
+            <div class="date-selector">
+                <button id="prevDay" class="date-btn">←</button>
+                <input type="date" id="currentDate">
+                <button id="nextDay" class="date-btn">→</button>
+                <span id="dayOfWeek" class="day-label"></span>
+            </div>
+        </header>
+
+        <!-- Persistent Tasks Section -->
+        <section class="task-section" id="persistent-section">
+            <div class="section-header">
+                <h2>📋 Daily Tasks</h2>
+                <span class="section-hint">These repeat every work day</span>
+            </div>
+            <div class="task-list" id="persistent-tasks">
+                <!-- Tasks populated by JS -->
+            </div>
+        </section>
+
+        <!-- Training & Projects Section -->
+        <section class="task-section" id="training-section">
+            <div class="section-header">
+                <h2>📚 Training & Projects</h2>
+            </div>
+            <div class="task-list" id="training-tasks"></div>
+        </section>
+
+        <!-- Lunch Section -->
+        <section class="task-section" id="lunch-section">
+            <div class="section-header">
+                <h2>🍽️ Lunch</h2>
+                <span class="time-label">11:30am</span>
+            </div>
+            <div class="task-list" id="lunch-tasks"></div>
+        </section>
+
+        <!-- Make-Ahead Section -->
+        <section class="task-section" id="makeahead-section">
+            <div class="section-header">
+                <h2>🥘 Make-Ahead</h2>
+                <button id="addRecipeBtn" class="add-btn">+ Add Recipe</button>
+            </div>
+            <div class="task-list" id="makeahead-tasks"></div>
+            
+            <!-- Recipe Selector Modal -->
+            <div id="recipeModal" class="modal hidden">
+                <div class="modal-content">
+                    <h3>Add Recipe</h3>
+                    <select id="recipeSelect">
+                        <option value="">Select a recipe...</option>
+                    </select>
+                    <div class="or-divider">— or —</div>
+                    <input type="text" id="customRecipe" placeholder="Enter custom recipe name">
+                    <input type="url" id="recipeUrl" placeholder="Recipe URL (optional)">
+                    <div class="modal-actions">
+                        <button id="cancelRecipe" class="btn-secondary">Cancel</button>
+                        <button id="confirmRecipe" class="btn-primary">Add</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section class="task-section" id="tasks-section">
+            <div class="section-header">
+                <h2>✅ Tasks</h2>
+                <button id="addTaskBtn" class="add-btn">+ Add Task</button>
+            </div>
+            <div class="task-list" id="general-tasks"></div>
+        </section>
+
+        <!-- Shopping List Section -->
+        <section class="task-section" id="shopping-section">
+            <div class="section-header">
+                <h2>🛒 Shopping List</h2>
+                <div class="shopping-actions">
+                    <button id="generateShoppingList" class="btn-secondary">Generate from Recipes</button>
+                    <button id="copyShoppingList" class="btn-primary">📋 Copy for Instacart</button>
+                </div>
+            </div>
+            <div id="shopping-list-container">
+                <textarea id="shoppingList" placeholder="Shopping list will appear here..."></textarea>
+            </div>
+        </section>
+
+        <!-- Reference Section (Collapsible) -->
+        <section class="task-section collapsible" id="reference-section">
+            <div class="section-header" onclick="toggleSection('reference-content')">
+                <h2>📞 Reference Info</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div id="reference-content" class="collapsible-content">
+                <div class="reference-grid">
+                    <div class="reference-item">
+                        <strong>Tiffany</strong>
+                        <span>415-310-4872</span>
+                    </div>
+                    <div class="reference-item">
+                        <strong>Glenn</strong>
+                        <span>707-364-3464</span>
+                    </div>
+                    <div class="reference-item">
+                        <strong>Glenn's mom (Debby)</strong>
+                        <span>707-480-9220</span>
+                    </div>
+                    <div class="reference-item">
+                        <strong>Tiffany's mom (Gail)</strong>
+                        <span>707-758-1857</span>
+                    </div>
+                    <div class="reference-item">
+                        <strong>Caitlin (Tiffany's cousin)</strong>
+                        <span>209-634-8367</span>
+                    </div>
+                    <div class="reference-item">
+                        <strong>Allyson (cat care)</strong>
+                        <span>720-261-4790</span>
+                    </div>
+                    <div class="reference-item">
+                        <strong>Steve Carter (neighbor)</strong>
+                        <span>702-765-7586</span>
+                    </div>
+                </div>
+                <div class="reference-links">
+                    <a href="https://drive.google.com/drive/u/0/folders/18ZxHIuiTeWkH-8cJSDq-6E6scQXdtRSR" target="_blank">📁 Recipes Folder</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vitamins Section (Collapsible) -->
+        <section class="task-section collapsible" id="vitamins-section">
+            <div class="section-header" onclick="toggleSection('vitamins-content')">
+                <h2>💊 Vitamins & Supplements</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div id="vitamins-content" class="collapsible-content">
+                <div class="vitamin-list">
+                    <div class="vitamin-item">1x Multivitamin</div>
+                    <div class="vitamin-item">1x Vitamin C</div>
+                    <div class="vitamin-item">3x Turmeric</div>
+                    <div class="vitamin-item">1x B6</div>
+                    <div class="vitamin-item">2x Black Seed Oil</div>
+                    <div class="vitamin-item">1x Zinc</div>
+                    <div class="vitamin-item">1x Vitamin E</div>
+                    <div class="vitamin-item">1x L-Lysine</div>
+                    <div class="vitamin-item">1x Garlic</div>
+                    <div class="vitamin-item">1x Vegan Omega 3</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Green Juice & Protein Shake (Collapsible) -->
+        <section class="task-section collapsible" id="drinks-section">
+            <div class="section-header" onclick="toggleSection('drinks-content')">
+                <h2>🥤 Green Juice & Protein Shake</h2>
+                <span class="collapse-icon">▼</span>
+            </div>
+            <div id="drinks-content" class="collapsible-content">
+                <div class="drink-recipe">
+                    <h4>Green Juice</h4>
+                    <p>Kale, Spinach, Green Apple, Lemon, Celery, Cucumber, Ginger</p>
+                </div>
+                <div class="drink-recipe">
+                    <h4>Protein Shake (1x)</h4>
+                    <p>1 scoop Black Canister powder, 1 cup water, 1 tsp psyllium husk</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
